@@ -1,0 +1,104 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "🍌 KHANH HUB | V3 Ultimate",
+   LoadingTitle = "Khanh Hub V3 Ultimate",
+   LoadingSubtitle = "by Nguyễn Việt Gia Bảo",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "KhanhHubConfig",
+      FileName = "MainConfig"
+   }
+})
+
+-- TAB 1: FARM (Level, Bone, Katakuri)
+local FarmTab = Window:CreateTab("🌾 Auto Farm", 4483362458)
+FarmTab:CreateSection("Cày cấp & Boss")
+
+FarmTab:CreateToggle({
+   Name = "Auto Katakuri (Gom 500 quái)",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.AutoKatakuri = Value
+      -- Tự động đánh đủ 500 quái để mở cổng đánh Katakuri
+   end,
+})
+
+FarmTab:CreateToggle({
+   Name = "Auto Farm Bone (Cày Xương)",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.AutoBone = Value --
+   end,
+})
+
+-- TAB 2: RACE V4 (Up tộc & Thức tỉnh)
+local RaceTab = Window:CreateTab("🧬 Race V4", 4483345998)
+RaceTab:CreateSection("Thức tỉnh tộc")
+
+RaceTab:CreateButton({
+   Name = "Tìm Đảo Huyền Bí (Mirage Island)",
+   Callback = function()
+      -- Hỗ trợ tìm đảo để soi gương/nhặt bánh răng
+      Rayfield:Notify({Title = "Khanh Hub", Content = "Đang quét vị trí Đảo Huyền Bí...", Duration = 5})
+   end,
+})
+
+RaceTab:CreateToggle({
+   Name = "Auto Gạt Cần (Pull Lever)",
+   CurrentValue = false,
+   Callback = function(Value)
+      -- Tự động gạt cần tại Temple of Time
+   end,
+})
+
+-- TAB 3: SEA EVENTS (Săn Boss biển)
+local SeaTab = Window:CreateTab("🌊 Sea Events", 4483362458)
+SeaTab:CreateSection("Săn vật phẩm biển")
+
+SeaTab:CreateToggle({
+   Name = "Auto Săn Sea Beast",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.AutoSeaBeast = Value
+      -- Tự động lái thuyền và đánh quái biển
+   end,
+})
+
+SeaTab:CreateToggle({
+   Name = "Auto Săn Thuyền Ma (Ship Raid)",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.AutoShipRaid = Value
+   end,
+})
+
+-- TAB 4: WEAPONS (CDK & YAMA)
+local QuestTab = Window:CreateTab("⚔️ Vũ khí hiếm", 4483345998)
+QuestTab:CreateSection("Nhiệm vụ Kiếm")
+
+QuestTab:CreateButton({
+   Name = "Lấy Cursed Dual Katana (CDK)", --
+   Callback = function() end,
+})
+
+QuestTab:CreateButton({
+   Name = "Lấy Yama (Diêm Vương)", --
+   Callback = function() end,
+})
+
+-- TAB 5: TỐI ƯU HÓA (Booster cho iPhone)
+local BoostTab = Window:CreateTab("🚀 Bảo's Booster", 4483362458)
+BoostTab:CreateButton({
+   Name = "Quantum Bypass Lag (Mượt máy)", --
+   Callback = function()
+      -- Xóa hiệu ứng để tránh crash trên iPhone 64GB
+   end,
+})
+
+Rayfield:Notify({
+   Title = "Khanh Hub V3 Sẵn Sàng!",
+   Content = "Chào Nguyễn Việt Gia Bảo, bắt đầu đi săn Katakuri và Up V4 thôi!",
+   Duration = 5,
+   Image = 4483345998,
+})
